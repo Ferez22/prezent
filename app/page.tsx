@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -25,6 +26,10 @@ export default function Home() {
         const deck = new Reveal({
           plugins: [Markdown],
           embedded: false,
+          // Activate the scroll view
+          view: "scroll",
+          // Force the scrollbar to remain visible
+          scrollProgress: true,
         });
 
         deck.initialize().then(() => {
@@ -43,13 +48,71 @@ export default function Home() {
 
   return (
     <div className="reveal" ref={revealRef}>
+      <span className="text-sm pt-6 pl-3">
+        Idea to discuss: Beside our newsletter, we could create a whatsapp
+        community.
+      </span>
       <div className="slides">
         <section>
-          <h1>Hello World</h1>
+          <section>
+            <h2>Main benefit</h2>
+            <p>
+              Un environnement qui garde les gens proches les uns des autres, un
+              environnement de partage
+            </p>
+          </section>
+          <section>
+            <h2>Other benefits</h2>
+            <ul>
+              <li>Contact post event pour feedback, surveys ..</li>
+              <li>Networking</li>
+              <li>Collaboration</li>
+              <li>Support</li>
+              <li>Quick Q&As with actual users</li>
+            </ul>
+          </section>
         </section>
+
         <section>
-          <h2>Slide 2</h2>
-          <p>Add your content here</p>
+          <h2>Quel serait le format de la communauté ?</h2>
+          <span className="text-md fragment text-green-500">
+            Plusieurs groupes avec des règles differentes
+          </span>
+
+          <p className="fragment text-[24px]">Q&A = public group</p>
+          <p className="fragment text-[24px]">Promotion = public group</p>
+          <p className="fragment text-[24px]">
+            A Private groups for certain people = only admins can add members
+          </p>
+          <p className="fragment text-[24px]">
+            Edition South Africa private attendees chat = private group
+          </p>
+
+          <span className="text-xs fragment">
+            Crazy future work idea : have some VIP People program?
+          </span>
+        </section>
+
+        <section className="flex justify-center items-center">
+          <div>
+            SCAN THE QR CODE
+            <img
+              src="/slide1/qr.png"
+              alt="QR Code Community"
+              style={{
+                width: "300px",
+                height: "auto",
+                borderRadius: "10px",
+                margin: "0 auto",
+              }}
+            />
+            <a
+              href="https://chat.whatsapp.com/IoRy8juB03zBOGAze0iMZP"
+              className="text-xs"
+            >
+              Or click me to join
+            </a>
+          </div>
         </section>
       </div>
     </div>
